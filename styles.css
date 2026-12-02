@@ -503,13 +503,15 @@ a { text-decoration: none; }
   .hero-actions { gap: 12px; }
 
   .section { padding: 46px 0; }
-  .book-body { padding: 18px 18px 22px; }
-  .book-body .btn { padding-inline: 16px; }
 
-  /* --- المؤلفات: صف واحد أفقي قابل للسحب مع تثبيت كل كتاب في موضعه --- */
+  /* --- المؤلفات على الجوال: صف أفقي قابل للسحب ببطاقتين كاملتين جنبًا إلى جنب --- */
+  /* هوامش جانبية محسوبة: (عرض الشاشة − عرض بطاقتين 45vw − الفاصل 8px) ÷ 2
+     فتتسع الحاوية بالضبط لبطاقتين مهما كان عرض الجهاز */
+  #works .container { padding-inline: calc((100% - 90vw - 8px) / 2); }
+
   .cards {
     display: flex;
-    gap: 14px;
+    gap: 8px;
     /* مساحة رأسية داخل حاوية التمرير حتى لا يُقصّ ظل البطاقة */
     padding-block: 18px 30px;
     overflow-x: auto;
@@ -525,8 +527,41 @@ a { text-decoration: none; }
   .cards::-webkit-scrollbar { display: none; }
 
   .book-card {
-    flex: 0 0 calc(100% - 56px);
+    flex: 0 0 45vw;          /* ≈ 176px على شاشة عرضها 390px */
+    min-height: 74vw;        /* ≈ 289px، ويمتد عندما يكبّر المستخدم خط الجهاز */
+    border: 0;               /* الغلاف يشغل عرض البطاقة كاملًا */
     scroll-snap-align: start;
+  }
+
+  .book-cover {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    flex: none;
+  }
+  .book-cover img { object-fit: contain; }
+
+  .book-body { gap: 2px; padding: 8px; }
+
+  .book-title { font-size: 16px; line-height: 1.35; }
+
+  .book-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    /* سطرين كحد أقصى */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .book-body .btn {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 13px;
   }
 
   .social { grid-template-columns: 1fr; }

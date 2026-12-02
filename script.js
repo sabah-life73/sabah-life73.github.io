@@ -114,6 +114,22 @@
     }
   }
 
+  // هل وصل الصف إلى نهايته؟ (على الشاشات التي يتسع فيها عرض بطاقتين فقط
+  // يصبح آخر كتاب في موضع النهاية، فلا يمكن سحبه ليصير على حافة البداية)
+  function atEnd() {
+    var max = track.scrollWidth - track.clientWidth;
+    if (max <= 0) return false;
+    var end = isRTL() ? -max : max;
+    return isRTL() ? (track.scrollLeft <= end + 2) : (track.scrollLeft >= end - 2);
+  }
+
+  // الكتاب التالي في الدور، مع العودة إلى الأول عند نهاية الصف
+  function nextIndex() {
+    if (atEnd()) return 0;
+    var i = nearestIndex() + 1;
+    return i >= cards.length ? 0 : i;
+  }
+
   function sync() {
     // يعمل المؤقّت فقط عندما تكون النية مفعّلة والصف قابلًا للسحب وظاهرًا في الشاشة
     var run = !autoplayOff && scrollable() && sectionVisible();
@@ -121,7 +137,7 @@
     if (run && !timer) {
       timer = window.setInterval(function () {
         if (!sectionVisible()) return;
-        goTo((nearestIndex() + 1) % cards.length);
+        goTo(nextIndex());
       }, PERIOD);
     } else if (!run && timer) {
       window.clearInterval(timer);
