@@ -316,7 +316,7 @@ a { text-decoration: none; }
 .book-cover img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .book-body {
@@ -332,13 +332,6 @@ a { text-decoration: none; }
   font-size: clamp(1.3rem, 2.4vw, 1.6rem);
   font-weight: 700;
   color: var(--ink);
-}
-
-.book-desc {
-  margin: 0 0 12px;
-  color: var(--gray-2);
-  font-size: .97rem;
-  line-height: 1.8;
 }
 
 .book-body .btn {
@@ -528,40 +521,39 @@ a { text-decoration: none; }
 
   .book-card {
     flex: 0 0 45vw;          /* ≈ 176px على شاشة عرضها 390px */
-    min-height: 74vw;        /* ≈ 289px، ويمتد عندما يكبّر المستخدم خط الجهاز */
-    border: 0;               /* الغلاف يشغل عرض البطاقة كاملًا */
+    border: 0;                /* الغلاف يشغل عرض البطاقة كاملًا */
     scroll-snap-align: start;
+    /* الارتفاع يتكيّف مع المحتوى (صورة + اسم + زر)،
+       وتساوي البطاقات في الصف ينتج عن محاذاة stretch الافتراضية */
   }
 
   .book-cover {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1 / 1;      /* مساحة الصورة مربّعة 1:1 */
     width: 100%;
     flex: none;
   }
-  .book-cover img { object-fit: contain; }
 
-  .book-body { gap: 2px; padding: 8px; }
+  .book-body {
+    gap: 8px;                 /* المسافة بين الاسم والزر */
+    padding: 8px;             /* حشوة جانبية وسفلية متساوية */
+  }
 
-  .book-title { font-size: 16px; line-height: 1.35; }
-
-  .book-desc {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.4;
-    /* سطرين كحد أقصى */
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
+  .book-title {
+    font-size: 16px;
+    font-weight: 700;         /* وزن موحّد لجميع العناوين */
+    line-height: 1.35;
+    text-align: center;       /* الاسم موسّط أسفل الصورة */
   }
 
   .book-body .btn {
+    width: 100%;               /* بعرض المساحة الداخلية للبطاقة */
     height: 36px;
     min-height: 36px;
-    padding: 0 8px;
-    gap: 6px;
-    font-size: 13px;
+    padding: 0 8px;            /* حشوة متساوية يمينًا ويسارًا */
+    gap: 0;
+    font-size: 14px;
+    /* margin-top: auto من القاعدة العامة تُبقي الزر ملاصقًا لأسفل البطاقة
+       وتُلغي أي هامش حول النص، فيتوسّطه flex تمامًا */
   }
 
   .social { grid-template-columns: 1fr; }
