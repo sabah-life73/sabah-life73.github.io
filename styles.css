@@ -16,6 +16,14 @@
 
 /* ===== المتغيرات ===== */
 :root {
+  /* الهيدر والهيرو */
+  --sand: #F8F4F2;      /* خلفية الهيدر */
+  --panel: #E8E3E2;     /* النصف النصي لبطاقة الهيرو ومكان الغلاف */
+  --wine: #7A3B4E;      /* العنابي */
+  --wine-dark: #65303F;
+  --ink: #2D2A2B;       /* لون العناوين الداكن */
+
+  /* بقية الأقسام */
   --rose: #A95469;
   --rose-dark: #8C4357;
   --gray-1: #585858;
@@ -24,7 +32,10 @@
   --bg: #FBF9F9;
   --card: #FFFFFF;
   --heading: #454545;
+
   --radius: 18px;
+  --radius-lg: 24px;
+  --radius-btn: 10px;
   --shadow: 0 6px 24px rgba(88, 88, 88, .10);
 }
 
@@ -64,48 +75,133 @@ a { text-decoration: none; }
   z-index: 0;
 }
 
-/* ===== الواجهة العلوية ===== */
+/* ===== الهيدر ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--sand);
+  border-bottom: 1px solid rgba(45, 42, 43, .07);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 0;
+}
+
+.header-logo {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.header-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;   /* مساحة لمس مريحة على الجوال */
+  font-size: .9rem;
+  color: var(--gray-1);
+  transition: color .18s ease;
+}
+
+.header-nav a:hover { color: var(--wine); }
+
+/* ===== الهيرو ===== */
 .hero {
   position: relative;
   z-index: 1;
-  padding: 64px 0 48px;
-  background: linear-gradient(180deg, #F4EEEE 0%, var(--bg) 100%);
-  border-bottom: 1px solid var(--light);
-  text-align: center;
+  background: var(--sand);
+  padding: 30px 0 58px;
+  scroll-margin-top: 74px;
 }
 
-.hero-inner {
+.hero-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 440px;
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.hero-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  justify-content: center;
+  padding: clamp(30px, 4vw, 56px);
+  text-align: right;
 }
 
-.logo-ring {
-  padding: 10px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #ffffff, var(--light));
-  box-shadow: 0 10px 34px rgba(169, 84, 105, .22);
-}
-
-.logo {
-  width: 180px;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.brand-name {
-  margin: 26px 0 6px;
-  font-size: clamp(2.1rem, 6vw, 3.2rem);
+.hero-eyebrow {
+  margin: 0 0 14px;
+  color: var(--wine);
+  font-size: clamp(.98rem, 1.8vw, 1.1rem);
   font-weight: 700;
-  color: var(--heading);
+}
+
+.hero-title {
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.15;
   letter-spacing: .5px;
 }
 
-.brand-tagline {
+.hero-lead {
   margin: 0 0 30px;
-  font-size: clamp(1rem, 2.6vw, 1.2rem);
-  color: var(--gray-2);
+  max-width: 46ch;
+  color: var(--gray-1);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.95;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.hero-actions .btn { flex: 1 1 180px; min-height: 52px; }
+
+.hero-media {
+  position: relative;
+  min-height: 300px;
+}
+
+.hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ===== الأزرار ===== */
@@ -129,24 +225,26 @@ a { text-decoration: none; }
 
 .icon { width: 22px; height: 22px; flex: none; }
 
+/* زر أساسي: عنابي بزوايا 10px (الهيرو + بطاقات المؤلفات) */
 .btn-primary {
-  background: var(--rose);
+  background: var(--wine);
   color: #fff;
-  box-shadow: 0 8px 22px rgba(169, 84, 105, .30);
+  border-radius: var(--radius-btn);
+  box-shadow: 0 8px 20px rgba(122, 59, 78, .26);
 }
-.btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+.btn-primary:hover { background: var(--wine-dark); transform: translateY(-2px); }
 
-.btn-hero { min-width: 260px; }
-
-.btn-ghost {
+/* زر ثانوي: إطار رفيع ونص داكن وخلفية شفافة */
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(45, 42, 43, .38);
+  border-radius: var(--radius-btn);
+}
+.btn-outline:hover {
   background: #fff;
-  color: var(--rose);
-  border-color: var(--light);
-}
-.btn-ghost:hover {
-  background: var(--rose);
-  color: #fff;
-  border-color: var(--rose);
+  border-color: var(--ink);
+  transform: translateY(-2px);
 }
 
 .btn-invert {
@@ -161,6 +259,7 @@ a { text-decoration: none; }
   position: relative;
   z-index: 1;
   padding: 60px 0;
+  scroll-margin-top: 74px;
 }
 
 .section-title {
@@ -184,66 +283,81 @@ a { text-decoration: none; }
 .section-title.light { color: #fff; justify-content: center; }
 .section-title.light .rule { background: rgba(255, 255, 255, .75); }
 
-/* ===== البطاقات ===== */
+/* ===== بطاقات المؤلفات ===== */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
-.card {
-  position: relative;
+.book-card {
+  display: flex;
+  flex-direction: column;
   background: var(--card);
   border: 1px solid var(--light);
-  border-radius: var(--radius);
-  padding: 34px 28px 30px;
-  box-shadow: var(--shadow);
-  text-align: center;
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: var(--shadow);
   transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.card::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0;
-  bottom: 0;
-  width: 5px;
-  background: var(--rose);
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 34px rgba(88, 88, 88, .16);
 }
 
-.card:hover { transform: translateY(-5px); box-shadow: 0 14px 34px rgba(88, 88, 88, .16); }
+/* الغلاف: مربّع، ويخلفه لون فاتح أثناء تحميل الصورة */
+.book-cover {
+  aspect-ratio: 1 / 1;
+  background: var(--panel);
+  overflow: hidden;
+}
 
-.card-mark {
-  display: block;
-  font-size: .95rem;
-  color: var(--rose);
-  letter-spacing: 3px;
-  margin-bottom: 8px;
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  padding: 20px 20px 24px;
 }
 
 .book-title {
-  margin: 0 0 24px;
-  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  margin: 0;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
   font-weight: 700;
-  color: var(--heading);
+  color: var(--ink);
 }
 
-.card .btn { width: 100%; }
-
-/* زر معطّل مؤقتًا لحين توفر رابط البرومو */
-.btn-disabled {
-  background: #F4F1F1;
+.book-desc {
+  margin: 0 0 12px;
   color: var(--gray-2);
-  border-color: var(--light);
+  font-size: .97rem;
+  line-height: 1.8;
+}
+
+.book-body .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* زر معطّل: لم يتوفر رابط البرومو بعد */
+.btn-soon {
+  background: #F1EDED;
+  color: var(--gray-2);
+  border: 1px dashed rgba(112, 112, 112, .55);
+  border-radius: var(--radius-btn);
+  box-shadow: none;
   cursor: not-allowed;
-  opacity: .85;
 }
-.btn-disabled:hover {
-  background: #F4F1F1;
+.btn-soon:hover {
+  background: #F1EDED;
   color: var(--gray-2);
-  border-color: var(--light);
   transform: none;
 }
 
@@ -357,14 +471,64 @@ a { text-decoration: none; }
   html { scroll-behavior: auto; }
 }
 
+/* ===== لوحات وأجهزة ===== */
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* الهيرو يصبح عمودًا واحدًا: الصورة أولًا ثم النص */
+@media (max-width: 860px) {
+  .hero-card { grid-template-columns: 1fr; min-height: 0; }
+  .hero-media {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+  }
+}
+
 /* ===== الجوال ===== */
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .hero { padding: 44px 0 36px; }
-  .logo { width: 148px; height: 148px; }
-  .btn-hero { width: 100%; min-width: 0; }
+
+  .header-inner { min-height: 60px; gap: 12px; }
+  .header-logo { width: 38px; height: 38px; }
+  .header-name { font-size: .98rem; }
+  .header-nav { gap: 14px; }
+  .header-nav a { font-size: .82rem; }
+
+  .hero { padding: 22px 0 40px; }
+  .hero-text { padding: 26px 20px 30px; }
+  .hero-title { font-size: clamp(2.3rem, 11vw, 3rem); }
+  .hero-lead { margin-bottom: 24px; }
+  .hero-actions { gap: 12px; }
+
   .section { padding: 46px 0; }
-  .card { padding: 28px 20px 24px; }
+  .book-body { padding: 18px 18px 22px; }
+  .book-body .btn { padding-inline: 16px; }
+
+  /* --- المؤلفات: صف واحد أفقي قابل للسحب مع تثبيت كل كتاب في موضعه --- */
+  .cards {
+    display: flex;
+    gap: 14px;
+    /* مساحة رأسية داخل حاوية التمرير حتى لا يُقصّ ظل البطاقة */
+    padding-block: 18px 30px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    /* يسمح بالسحب أفقيًا هنا، وبالتمرير الرأسي للصفحة حتى لو بدأت اللمسة فوق غلاف */
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cards::-webkit-scrollbar { display: none; }
+
+  .book-card {
+    flex: 0 0 calc(100% - 56px);
+    scroll-snap-align: start;
+  }
+
   .social { grid-template-columns: 1fr; }
   .social-link { min-height: 62px; }
 }
