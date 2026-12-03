@@ -334,10 +334,40 @@ a { text-decoration: none; }
   color: var(--ink);
 }
 
-.book-body .btn {
-  width: 100%;
-  margin-top: auto;
+/* صف أزرار الكتاب: «اطلب نسختك» يمينًا وزر البرومو يسارًا */
+.book-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;            /* يُبقي الصف ملتصقًا بأسفل البطاقة */
 }
+
+.book-actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 4px;
+  gap: 3px;
+  line-height: 1.2;
+  white-space: nowrap;         /* حتى لا يلتفّ النص داخل الزر الصغير */
+  /* حجم ثابت يبقى داخل حدود الزر في أضيق حالة (بطاقة 3 أعمدة عند 901px) */
+  font-size: 16px;
+}
+
+/* زر الطلب يحمل أيقونة واتساب مع نصّه، فيأخذ مساحة أوسع قليلًا */
+.book-actions .btn-order { flex: 1.25 1 0; }
+
+.book-actions .wa-ico { width: 1em; height: 1em; }
+
+/* زر الطلب عبر الواتساب: وردي مميّز مع أيقونة واتساب */
+.btn-order {
+  background: var(--rose);
+  color: #fff;
+  border-radius: var(--radius-btn);
+  box-shadow: 0 8px 20px rgba(169, 84, 105, .26);
+}
+.btn-order:hover { background: var(--rose-dark); transform: translateY(-2px); }
+
+/* أيقونة واتساب داخل الأزرار */
+.wa-ico { flex: none; width: 1.2em; height: 1.2em; }
 
 /* زر معطّل: لم يتوفر رابط البرومو بعد */
 .btn-soon {
@@ -352,6 +382,21 @@ a { text-decoration: none; }
   background: #F1EDED;
   color: var(--gray-2);
   transform: none;
+}
+
+/* ===== قسم ابدأ رحلتك مع الكتاب ===== */
+.cta {
+  background: var(--panel);
+  text-align: center;
+}
+
+.cta-title { justify-content: center; }
+
+.cta-text {
+  margin: -14px auto 28px;
+  max-width: 46ch;
+  color: var(--gray-1);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
 }
 
 /* ===== النشرة ===== */
@@ -545,15 +590,15 @@ a { text-decoration: none; }
     text-align: center;       /* الاسم موسّط أسفل الصورة */
   }
 
-  .book-body .btn {
-    width: 100%;               /* بعرض المساحة الداخلية للبطاقة */
+  .book-actions { gap: 4px; }        /* الفاصل بين زر الطلب وزر البرومو */
+
+  .book-actions .btn {
     height: 36px;
     min-height: 36px;
-    padding: 0 8px;            /* حشوة متساوية يمينًا ويسارًا */
-    gap: 0;
-    font-size: 14px;
-    /* margin-top: auto من القاعدة العامة تُبقي الزر ملاصقًا لأسفل البطاقة
-       وتُلغي أي هامش حول النص، فيتوسّطه flex تمامًا */
+    padding: 0 4px;                  /* حشوة متساوية يمينًا ويسارًا */
+    gap: 3px;
+    /* حجم خط محسوب من عرض الشاشة حتى يبقى النص داخل الزر على كل المقاسات */
+    font-size: clamp(7.8px, calc(3.866vw - 4.6px), 16px);
   }
 
   .social { grid-template-columns: 1fr; }
