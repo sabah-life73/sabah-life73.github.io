@@ -334,6 +334,9 @@ a { text-decoration: none; }
   color: var(--ink);
 }
 
+/* الوصف المختصر للكتاب: يظهر على الجوال فقط (داخل استعلام 767px) */
+.book-desc { display: none; }
+
 /* صف أزرار الكتاب: «اطلب نسختك» يمينًا وزر البرومو يسارًا */
 .book-actions {
   display: flex;
@@ -542,65 +545,107 @@ a { text-decoration: none; }
 
   .section { padding: 46px 0; }
 
-  /* --- المؤلفات على الجوال: صف أفقي قابل للسحب ببطاقتين كاملتين جنبًا إلى جنب --- */
-  /* هوامش جانبية محسوبة: (عرض الشاشة − عرض بطاقتين 45vw − الفاصل 8px) ÷ 2
-     فتتسع الحاوية بالضبط لبطاقتين مهما كان عرض الجهاز */
-  #works .container { padding-inline: calc((100% - 90vw - 8px) / 2); }
+  .social { grid-template-columns: 1fr; }
+  .social-link { min-height: 62px; }
+}
 
+/* ===== بطاقات المؤلفات على الجوال: بطاقة أفقية مدمجة (767px أو أقل) ===== */
+@media (max-width: 767px) {
+  /* بطاقة واحدة في كل صف بعرض 100% من المساحة المتاحة */
   .cards {
-    display: flex;
-    gap: 8px;
-    /* مساحة رأسية داخل حاوية التمرير حتى لا يُقصّ ظل البطاقة */
-    padding-block: 18px 30px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    /* يسمح بالسحب أفقيًا هنا، وبالتمرير الرأسي للصفحة حتى لو بدأت اللمسة فوق غلاف */
-    touch-action: pan-x pan-y;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;                       /* المسافة بين البطاقات */
+    overflow: visible;               /* لا تمرير أفقي */
   }
-  .cards::-webkit-scrollbar { display: none; }
 
+  /* الغلاف في الجهة اليمنى والمحتوى على يساره (اتجاه RTL) */
   .book-card {
-    flex: 0 0 45vw;          /* ≈ 176px على شاشة عرضها 390px */
-    border: 0;                /* الغلاف يشغل عرض البطاقة كاملًا */
-    scroll-snap-align: start;
-    /* الارتفاع يتكيّف مع المحتوى (صورة + اسم + زر)،
-       وتساوي البطاقات في الصف ينتج عن محاذاة stretch الافتراضية */
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;                       /* المسافة بين صورة الكتاب والمحتوى */
+    padding: 12px;                   /* المسافة الداخلية للبطاقة */
+    border: 1px solid var(--light);
+    border-radius: 14px;             /* استدارة زوايا البطاقة */
+    min-height: 180px;               /* ارتفاع تقريبي 180–200px مع التمدد حسب المحتوى */
+    box-shadow: 0 6px 18px rgba(88, 88, 88, .10); /* ظل خفيف ناعم */
   }
 
+  /* الغلاف: عرض 100–110px بنسبته الأصلية 1:1 دون قص أو تشويه */
   .book-cover {
-    aspect-ratio: 1 / 1;      /* مساحة الصورة مربّعة 1:1 */
-    width: 100%;
+    width: clamp(100px, 28vw, 110px);
     flex: none;
+    aspect-ratio: 1 / 1;
   }
 
   .book-body {
-    gap: 8px;                 /* المسافة بين الاسم والزر */
-    padding: 8px;             /* حشوة جانبية وسفلية متساوية */
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    direction: rtl;
+    text-align: right;               /* محاذاة العنوان والوصف إلى اليمين */
   }
 
   .book-title {
-    font-size: 16px;
-    font-weight: 700;         /* وزن موحّد لجميع العناوين */
+    margin: 0 0 6px;                 /* المسافة بين العنوان والوصف */
+    font-size: 18px;
+    font-weight: 700;
     line-height: 1.35;
-    text-align: center;       /* الاسم موسّط أسفل الصورة */
   }
 
-  .book-actions { gap: 4px; }        /* الفاصل بين زر الطلب وزر البرومو */
+  .book-desc {
+    display: block;
+    margin: 0 0 10px;                /* المسافة بين الوصف والزرين */
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--gray-1);
+  }
 
+  .book-actions {
+    gap: 6px;                        /* المسافة بين الزرين */
+    margin-top: 0;
+  }
+
+  /* عمودان متساويان في العرض والارتفاع، متجاوران دائمًا في صف واحد */
   .book-actions .btn {
-    height: 36px;
-    min-height: 36px;
-    padding: 0 4px;                  /* حشوة متساوية يمينًا ويسارًا */
-    gap: 3px;
-    /* حجم خط محسوب من عرض الشاشة حتى يبقى النص داخل الزر على كل المقاسات */
-    font-size: clamp(7.8px, calc(3.866vw - 4.6px), 16px);
+    flex: 1 1 0;
+    min-width: 0;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 6px;
+    gap: 4px;
+    line-height: 1.2;
+    white-space: nowrap;             /* الزر لا يلتفّ أبدًا إلى صف ثانٍ */
+    border-radius: 8px;              /* استدارة زوايا الأزرار */
+    border-width: 1px;
+    font-size: clamp(11px, 3.4vw, 12px);
   }
 
-  .social { grid-template-columns: 1fr; }
-  .social-link { min-height: 62px; }
+  .book-actions .btn-order { flex: 1 1 0; }
+
+  /* زر «اطلب نسختك»: تعبئة بلون الهوية الأساسي ونص أبيض موسّط */
+  .btn-order {
+    background: var(--rose);
+    color: #fff;
+  }
+
+  /* زر «شاهد البرومو»: خلفية شفافة وإطار ونص بلون الهوية الأساسي */
+  .book-actions a.btn-primary {
+    background: transparent;
+    color: var(--rose);
+    border-color: var(--rose);
+    box-shadow: none;
+  }
+  .book-actions a.btn-primary:hover {
+    background: transparent;
+    color: var(--rose);
+    transform: none;
+  }
+
+  /* تُخفى أيقونة الواتساب داخل أزرار الكتاب فقط ليوسّع النص داخل الزر */
+  .book-actions .wa-ico { display: none; }
 }
